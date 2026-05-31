@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dy.yzh.mapper.LooseMapper">
+
+    <sql id="baseColumnSql">
+        <bind name="talias" value="'l'"/>
+        ${talias}.`id`  ,
+        ${talias}.`serial`  ,
+        ${talias}.`url`  ,
+        ${talias}.`wx`  ,
+        ${talias}.`name`  ,
+        ${talias}.`sum`
+    </sql>
+
+    <resultMap id="baseResultMap" type="com.dy.yzh.domain.Loose">
+        <result column="id" property="id"/>
+        <result column="serial" property="serial"/>
+        <result column="url" property="url"/>
+        <result column="wx" property="wx"/>
+        <result column="name" property="name"/>
+        <result column="sum" property="sum"/>
+    </resultMap>
+
+
+    <insert id="insert">
+        INSERT INTO loose
+            ( `id`,`serial`,`url`,`wx`,`name`,`sum` )
+        VALUES
+            ( #{loose.id}, #{loose.serial}, #{loose.url}, #{loose.wx}, #{loose.name}, #{loose.sum}  )
+    </insert>
+
+    <insert id="insertSelective">
+        INSERT INTO loose
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="loose.id != null  and loose.id != ''">
+                `id`,
+            </if>
+            <if test="loose.serial != null ">
+                `serial`,
+            </if>
+            <if test="loose.url != null  and loose.url != ''">
+                `url`,
+            </if>
+            <if test="loose.wx != null  and loose.wx != ''">
+                `wx`,
+            </if>
+            <if test="loose.name != null  and loose.name != ''">
+                `name`,
+            </if>
+            <if test="loose.sum != null ">
+                `sum`
+            </if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="loose.id != null  and loose.id != ''">
+                #{loose.id},
+            </if>
+            <if test="loose.serial != null ">
+                #{loose.serial},
+            </if>
+            <if test="loose.url != null  and loose.url != ''">
+                #{loose.url},
+            </if>
+            <if test="loose.wx != null  and loose.wx != ''">
+                #{loose.wx},
+            </if>
+            <if test="loose.name != null  and loose.name != ''">
+                #{loose.name},
+            </if>
+            <if test="loose.sum != null ">
+                #{loose.sum}
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="insertBatch">
+        INSERT INTO loose
+        ( `id`,`serial`,`url`,`wx`,`name`,`sum` )
+        VALUES
+        <foreach collection="looses" item="item" index="index" separator=",">
+            ( #{item.id},#{item.serial},#{item.url},#{item.wx},#{item.name},#{item.sum} )
+        </foreach>
+    </insert>
+
+    <update id="update">
+        UPDATE loose l
+        <set>
+            <if test="loose.id != null  and loose.id != ''">
+                l.id = #{loose.id},
+            </if>
+            <if test="loose.serial != null ">
+                l.serial = #{loose.serial},
+            </if>
+            <if test="loose.url != null  and loose.url != ''">
+                l.url = #{loose.url},
+            </if>
+            <if test="loose.wx != null  and loose.wx != ''">
+                l.wx = #{loose.wx},
+            </if>
+            <if test="loose.name != null  and loose.name != ''">
+                l.name = #{loose.name},
+            </if>
+            <if test="loose.sum != null ">
+                l.sum = #{loose.sum}
+            </if>
+        </set>
+    </update>
+
+    <update id="updateBatch">
+        <foreach collection="looses" item="item" index="index" separator=";">
+            UPDATE loose l
+            <set>
+                <if test="item.id != null  and item.id != ''">
+                    l.id = #{item.id},
+                </if>
+                <if test="item.serial != null ">
+                    l.serial = #{item.serial},
+                </if>
+                <if test="item.url != null  and item.url != ''">
+                    l.url = #{item.url},
+                </if>
+                <if test="item.wx != null  and item.wx != ''">
+                    l.wx = #{item.wx},
+                </if>
+                <if test="item.name != null  and item.name != ''">
+                    l.name = #{item.name},
+                </if>
+                <if test="item.sum != null ">
+                    l.sum = #{item.sum}
+                </if>
+            </set>
+        </foreach>
+    </update>
+
+    <insert id="mergeBatch">
+        INSERT INTO loose l
+        ( `id`,`serial`,`url`,`wx`,`name`,`sum` )
+        VALUES
+        <foreach collection="looses" item="item" index="index" separator=",">
+            ( #{item.id}, #{item.serial}, #{item.url}, #{item.wx}, #{item.name}, #{item.sum}  )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        l.id = VALUES(id),
+        l.serial = VALUES(serial),
+        l.url = VALUES(url),
+        l.wx = VALUES(wx),
+        l.name = VALUES(name),
+        l.sum = VALUES(sum)
+    </insert>
+
+    <select id="findBy" resultType="com.dy.yzh.domain.Loose">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="l"/>
+        </include>
+        FROM
+        loose  l
+        <where>
+            <if test="loose.id != null and loose.id != ''">
+                AND l.id = #{loose.id}
+            </if>
+            <if test="loose.serial != null">
+                AND l.serial = #{loose.serial}
+            </if>
+            <if test="loose.url != null and loose.url != ''">
+                AND l.url = #{loose.url}
+            </if>
+            <if test="loose.wx != null and loose.wx != ''">
+                AND l.wx = #{loose.wx}
+            </if>
+            <if test="loose.name != null and loose.name != ''">
+                AND l.name = #{loose.name}
+            </if>
+            <if test="loose.sum != null">
+                AND l.sum = #{loose.sum}
+            </if>
+        </where>
+    </select>
+    <select id="descfindBy" resultType="com.dy.yzh.domain.Loose">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="l"/>
+        </include>
+        FROM
+        loose  l
+        <where>
+            <if test="loose.id != null and loose.id != ''">
+                AND l.id = #{loose.id}
+            </if>
+            <if test="loose.serial != null">
+                AND l.serial = #{loose.serial}
+            </if>
+            <if test="loose.url != null and loose.url != ''">
+                AND l.url = #{loose.url}
+            </if>
+            <if test="loose.wx != null and loose.wx != ''">
+                AND l.wx = #{loose.wx}
+            </if>
+            <if test="loose.name != null and loose.name != ''">
+                AND l.name = #{loose.name}
+            </if>
+            <if test="loose.sum != null">
+                AND l.sum = #{loose.sum}
+            </if>
+        </where>
+        ORDER BY l.serial ASC;
+    </select>
+</mapper>

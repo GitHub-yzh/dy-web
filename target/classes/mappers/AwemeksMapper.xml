@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dy.yzh.mapper.AwemeksMapper">
+
+    <sql id="baseColumnSql">
+        <bind name="talias" value="'a'"/>
+        ${talias}.`aweme_id`  ,
+        ${talias}.`user_id`  ,
+        ${talias}.`aweme_url`  ,
+        ${talias}.`aweme_type`  ,
+        ${talias}.`aweme_name`  ,
+        ${talias}.`aweme_title`  ,
+        ${talias}.`aweme_status`  ,
+        ${talias}.`id`  ,
+        ${talias}.`author_id`
+    </sql>
+
+    <resultMap id="baseResultMap" type="com.dy.yzh.domain.Awemeks">
+        <result column="aweme_id" property="awemeId"/>
+        <result column="user_id" property="userId"/>
+        <result column="aweme_url" property="awemeUrl"/>
+        <result column="aweme_type" property="awemeType"/>
+        <result column="aweme_name" property="awemeName"/>
+        <result column="aweme_title" property="awemeTitle"/>
+        <result column="aweme_status" property="awemeStatus"/>
+        <result column="id" property="id"/>
+        <result column="author_id" property="authorId"/>
+    </resultMap>
+
+
+    <insert id="insert">
+        INSERT INTO awemeks
+        ( `aweme_id`,`user_id`,`aweme_url`,`aweme_type`,`aweme_name`,`aweme_title`,`aweme_status`,`id`,`author_id` )
+        VALUES
+            ( #{awemeks.awemeId}, #{awemeks.userId}, #{awemeks.awemeUrl}, #{awemeks.awemeType}, #{awemeks.awemeName}, #{awemeks.awemeTitle}, #{awemeks.awemeStatus}, #{awemeks.id}, #{awemeks.authorId}  )
+    </insert>
+    <insert id="delete">
+        DELETE
+        FROM
+        awemeks  a
+        <where>
+            <if test="awemeks.awemeId != null and awemeks.awemeId != ''">
+                AND a.aweme_id = #{awemeks.awemeId}
+            </if>
+            <if test="awemeks.userId != null and awemeks.userId != ''">
+                AND a.user_id = #{awemeks.userId}
+            </if>
+            <if test="awemeks.awemeUrl != null and awemeks.awemeUrl != ''">
+                AND a.aweme_url = #{awemeks.awemeUrl}
+            </if>
+            <if test="awemeks.awemeType != null and awemeks.awemeType != ''">
+                AND a.aweme_type = #{awemeks.awemeType}
+            </if>
+            <if test="awemeks.awemeName != null and awemeks.awemeName != ''">
+                AND a.aweme_name = #{awemeks.awemeName}
+            </if>
+            <if test="awemeks.awemeTitle != null and awemeks.awemeTitle != ''">
+                AND a.aweme_title = #{awemeks.awemeTitle}
+            </if>
+            <if test="awemeks.awemeStatus != null">
+                AND a.aweme_status = #{awemeks.awemeStatus}
+            </if>
+            <if test="awemeks.id != null and awemeks.id != ''">
+                AND a.id = #{awemeks.id}
+            </if>
+            <if test="awemeks.authorId != null and awemeks.authorId != ''">
+                AND a.author_id = #{awemeks.authorId}
+            </if>
+        </where>
+    </insert>
+
+    <insert id="insertSelective">
+        INSERT INTO awemeks
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="awemeks.awemeId != null  and awemeks.awemeId != ''">
+                `aweme_id`,
+            </if>
+            <if test="awemeks.userId != null  and awemeks.userId != ''">
+                `user_id`,
+            </if>
+            <if test="awemeks.awemeUrl != null  and awemeks.awemeUrl != ''">
+                `aweme_url`,
+            </if>
+            <if test="awemeks.awemeType != null  and awemeks.awemeType != ''">
+                `aweme_type`,
+            </if>
+            <if test="awemeks.awemeName != null  and awemeks.awemeName != ''">
+                `aweme_name`,
+            </if>
+            <if test="awemeks.awemeTitle != null  and awemeks.awemeTitle != ''">
+                `aweme_title`,
+            </if>
+            <if test="awemeks.awemeStatus != null ">
+                `aweme_status`,
+            </if>
+            <if test="awemeks.id != null  and awemeks.id != ''">
+                `id`,
+            </if>
+            <if test="awemeks.authorId != null  and awemeks.authorId != ''">
+                `author_id`
+            </if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="awemeks.awemeId != null  and awemeks.awemeId != ''">
+                #{awemeks.awemeId},
+            </if>
+            <if test="awemeks.userId != null  and awemeks.userId != ''">
+                #{awemeks.userId},
+            </if>
+            <if test="awemeks.awemeUrl != null  and awemeks.awemeUrl != ''">
+                #{awemeks.awemeUrl},
+            </if>
+            <if test="awemeks.awemeType != null  and awemeks.awemeType != ''">
+                #{awemeks.awemeType},
+            </if>
+            <if test="awemeks.awemeName != null  and awemeks.awemeName != ''">
+                #{awemeks.awemeName},
+            </if>
+            <if test="awemeks.awemeTitle != null  and awemeks.awemeTitle != ''">
+                #{awemeks.awemeTitle},
+            </if>
+            <if test="awemeks.awemeStatus != null ">
+                #{awemeks.awemeStatus},
+            </if>
+            <if test="awemeks.id != null  and awemeks.id != ''">
+                #{awemeks.id},
+            </if>
+            <if test="awemeks.authorId != null  and awemeks.authorId != ''">
+                #{awemeks.authorId}
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="insertBatch">
+        INSERT INTO awemeks
+        ( `aweme_id`,`user_id`,`aweme_url`,`aweme_type`,`aweme_name`,`aweme_title`,`aweme_status`,`id`,`author_id` )
+        VALUES
+        <foreach collection="awemekss" item="item" index="index" separator=",">
+            ( #{item.awemeId},#{item.userId},#{item.awemeUrl},#{item.awemeType},#{item.awemeName},#{item.awemeTitle},#{item.awemeStatus},#{item.id},#{item.authorId} )
+        </foreach>
+    </insert>
+
+    <update id="update">
+        UPDATE awemeks a
+        <set>
+            <if test="awemeks.awemeId != null  and awemeks.awemeId != ''">
+                a.aweme_id = #{awemeks.awemeId},
+            </if>
+            <if test="awemeks.userId != null  and awemeks.userId != ''">
+                a.user_id = #{awemeks.userId},
+            </if>
+            <if test="awemeks.awemeUrl != null  and awemeks.awemeUrl != ''">
+                a.aweme_url = #{awemeks.awemeUrl},
+            </if>
+            <if test="awemeks.awemeType != null  and awemeks.awemeType != ''">
+                a.aweme_type = #{awemeks.awemeType},
+            </if>
+            <if test="awemeks.awemeName != null  and awemeks.awemeName != ''">
+                a.aweme_name = #{awemeks.awemeName},
+            </if>
+            <if test="awemeks.awemeTitle != null  and awemeks.awemeTitle != ''">
+                a.aweme_title = #{awemeks.awemeTitle},
+            </if>
+            <if test="awemeks.awemeStatus != null ">
+                a.aweme_status = #{awemeks.awemeStatus},
+            </if>
+            <if test="awemeks.id != null  and awemeks.id != ''">
+                a.id = #{awemeks.id},
+            </if>
+            <if test="awemeks.authorId != null  and awemeks.authorId != ''">
+                a.author_id = #{awemeks.authorId}
+            </if>
+        </set>
+    </update>
+
+    <update id="updateBatch">
+        <foreach collection="awemekss" item="item" index="index" separator=";">
+            UPDATE awemeks a
+            <set>
+                <if test="item.awemeId != null  and item.awemeId != ''">
+                    a.aweme_id = #{item.awemeId},
+                </if>
+                <if test="item.userId != null  and item.userId != ''">
+                    a.user_id = #{item.userId},
+                </if>
+                <if test="item.awemeUrl != null  and item.awemeUrl != ''">
+                    a.aweme_url = #{item.awemeUrl},
+                </if>
+                <if test="item.awemeType != null  and item.awemeType != ''">
+                    a.aweme_type = #{item.awemeType},
+                </if>
+                <if test="item.awemeName != null  and item.awemeName != ''">
+                    a.aweme_name = #{item.awemeName},
+                </if>
+                <if test="item.awemeTitle != null  and item.awemeTitle != ''">
+                    a.aweme_title = #{item.awemeTitle},
+                </if>
+                <if test="item.awemeStatus != null ">
+                    a.aweme_status = #{item.awemeStatus},
+                </if>
+                <if test="item.id != null  and item.id != ''">
+                    a.id = #{item.id},
+                </if>
+                <if test="item.authorId != null  and item.authorId != ''">
+                    a.author_id = #{item.authorId}
+                </if>
+            </set>
+        </foreach>
+    </update>
+
+    <insert id="mergeBatch">
+        INSERT INTO awemeks a
+        ( `aweme_id`,`user_id`,`aweme_url`,`aweme_type`,`aweme_name`,`aweme_title`,`aweme_status`,`id`,`author_id` )
+        VALUES
+        <foreach collection="awemekss" item="item" index="index" separator=",">
+            ( #{item.awemeId}, #{item.userId}, #{item.awemeUrl}, #{item.awemeType}, #{item.awemeName}, #{item.awemeTitle}, #{item.awemeStatus}, #{item.id}, #{item.authorId}  )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        a.aweme_id = VALUES(aweme_id),
+        a.user_id = VALUES(user_id),
+        a.aweme_url = VALUES(aweme_url),
+        a.aweme_type = VALUES(aweme_type),
+        a.aweme_name = VALUES(aweme_name),
+        a.aweme_title = VALUES(aweme_title),
+        a.aweme_status = VALUES(aweme_status),
+        a.id = VALUES(id),
+        a.author_id = VALUES(author_id)
+    </insert>
+
+    <select id="findBy" resultType="com.dy.yzh.domain.Awemeks">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        awemeks  a
+        <where>
+            <if test="awemeks.awemeId != null and awemeks.awemeId != ''">
+                AND a.aweme_id = #{awemeks.awemeId}
+            </if>
+            <if test="awemeks.userId != null and awemeks.userId != ''">
+                AND a.user_id = #{awemeks.userId}
+            </if>
+            <if test="awemeks.awemeUrl != null and awemeks.awemeUrl != ''">
+                AND a.aweme_url = #{awemeks.awemeUrl}
+            </if>
+            <if test="awemeks.awemeType != null and awemeks.awemeType != ''">
+                AND a.aweme_type = #{awemeks.awemeType}
+            </if>
+            <if test="awemeks.awemeName != null and awemeks.awemeName != ''">
+                AND a.aweme_name = #{awemeks.awemeName}
+            </if>
+            <if test="awemeks.awemeTitle != null and awemeks.awemeTitle != ''">
+                AND a.aweme_title = #{awemeks.awemeTitle}
+            </if>
+            <if test="awemeks.awemeStatus != null">
+                AND a.aweme_status = #{awemeks.awemeStatus}
+            </if>
+            <if test="awemeks.id != null and awemeks.id != ''">
+                AND a.id = #{awemeks.id}
+            </if>
+            <if test="awemeks.authorId != null and awemeks.authorId != ''">
+                AND a.author_id = #{awemeks.authorId}
+            </if>
+        </where>
+    </select>
+</mapper>

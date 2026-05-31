@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dy.yzh.mapper.UserscriptMapper">
+
+    <sql id="baseColumnSql">
+        <bind name="talias" value="'u'"/>
+        ${talias}.`id`  ,
+        ${talias}.`user_name`  ,
+        ${talias}.`this_id`  ,
+        ${talias}.`llq1`  ,
+        ${talias}.`llq2`  ,
+        ${talias}.`llq3`  ,
+        ${talias}.`llq4`  ,
+        ${talias}.`llq5`  ,
+        ${talias}.`llq6`  ,
+        ${talias}.`llq7`  ,
+        ${talias}.`llq8`  ,
+        ${talias}.`llq9`  ,
+        ${talias}.`llq10`  ,
+        ${talias}.`webhook`
+    </sql>
+
+    <resultMap id="baseResultMap" type="com.dy.yzh.domain.Userscript">
+        <result column="id" property="id"/>
+        <result column="user_name" property="userName"/>
+        <result column="this_id" property="thisId"/>
+        <result column="llq1" property="llq1"/>
+        <result column="llq2" property="llq2"/>
+        <result column="llq3" property="llq3"/>
+        <result column="llq4" property="llq4"/>
+        <result column="llq5" property="llq5"/>
+        <result column="llq6" property="llq6"/>
+        <result column="llq7" property="llq7"/>
+        <result column="llq8" property="llq8"/>
+        <result column="llq9" property="llq9"/>
+        <result column="llq10" property="llq10"/>
+        <result column="webhook" property="webhook"/>
+    </resultMap>
+
+
+    <insert id="insert">
+        INSERT INTO userscript
+        ( `id`,`user_name`,`this_id`,`llq1`,`llq2`,`llq3`,`llq4`,`llq5`,`llq6`,`llq7`,`llq8`,`llq9`,`llq10`,`webhook` )
+        VALUES
+            ( #{userscript.id}, #{userscript.userName}, #{userscript.thisId}, #{userscript.llq1}, #{userscript.llq2}, #{userscript.llq3}, #{userscript.llq4}, #{userscript.llq5}, #{userscript.llq6}, #{userscript.llq7}, #{userscript.llq8}, #{userscript.llq9}, #{userscript.llq10}, #{userscript.webhook}  )
+    </insert>
+
+    <insert id="insertSelective">
+        INSERT INTO userscript
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userscript.id != null  and userscript.id != ''">
+                `id`,
+            </if>
+            <if test="userscript.userName != null  and userscript.userName != ''">
+                `user_name`,
+            </if>
+            <if test="userscript.thisId != null  and userscript.thisId != ''">
+                `this_id`,
+            </if>
+            <if test="userscript.llq1 != null  and userscript.llq1 != ''">
+                `llq1`,
+            </if>
+            <if test="userscript.llq2 != null  and userscript.llq2 != ''">
+                `llq2`,
+            </if>
+            <if test="userscript.llq3 != null  and userscript.llq3 != ''">
+                `llq3`,
+            </if>
+            <if test="userscript.llq4 != null  and userscript.llq4 != ''">
+                `llq4`,
+            </if>
+            <if test="userscript.llq5 != null  and userscript.llq5 != ''">
+                `llq5`,
+            </if>
+            <if test="userscript.llq6 != null  and userscript.llq6 != ''">
+                `llq6`,
+            </if>
+            <if test="userscript.llq7 != null  and userscript.llq7 != ''">
+                `llq7`,
+            </if>
+            <if test="userscript.llq8 != null  and userscript.llq8 != ''">
+                `llq8`,
+            </if>
+            <if test="userscript.llq9 != null  and userscript.llq9 != ''">
+                `llq9`,
+            </if>
+            <if test="userscript.llq10 != null  and userscript.llq10 != ''">
+                `llq10`,
+            </if>
+            <if test="userscript.webhook != null  and userscript.webhook != ''">
+                `webhook`
+            </if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="userscript.id != null  and userscript.id != ''">
+                #{userscript.id},
+            </if>
+            <if test="userscript.userName != null  and userscript.userName != ''">
+                #{userscript.userName},
+            </if>
+            <if test="userscript.thisId != null  and userscript.thisId != ''">
+                #{userscript.thisId},
+            </if>
+            <if test="userscript.llq1 != null  and userscript.llq1 != ''">
+                #{userscript.llq1},
+            </if>
+            <if test="userscript.llq2 != null  and userscript.llq2 != ''">
+                #{userscript.llq2},
+            </if>
+            <if test="userscript.llq3 != null  and userscript.llq3 != ''">
+                #{userscript.llq3},
+            </if>
+            <if test="userscript.llq4 != null  and userscript.llq4 != ''">
+                #{userscript.llq4},
+            </if>
+            <if test="userscript.llq5 != null  and userscript.llq5 != ''">
+                #{userscript.llq5},
+            </if>
+            <if test="userscript.llq6 != null  and userscript.llq6 != ''">
+                #{userscript.llq6},
+            </if>
+            <if test="userscript.llq7 != null  and userscript.llq7 != ''">
+                #{userscript.llq7},
+            </if>
+            <if test="userscript.llq8 != null  and userscript.llq8 != ''">
+                #{userscript.llq8},
+            </if>
+            <if test="userscript.llq9 != null  and userscript.llq9 != ''">
+                #{userscript.llq9},
+            </if>
+            <if test="userscript.llq10 != null  and userscript.llq10 != ''">
+                #{userscript.llq10},
+            </if>
+            <if test="userscript.webhook != null  and userscript.webhook != ''">
+                #{userscript.webhook}
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="insertBatch">
+        INSERT INTO userscript
+        ( `id`,`user_name`,`this_id`,`llq1`,`llq2`,`llq3`,`llq4`,`llq5`,`llq6`,`llq7`,`llq8`,`llq9`,`llq10`,`webhook` )
+        VALUES
+        <foreach collection="userscripts" item="item" index="index" separator=",">
+            ( #{item.id},#{item.userName},#{item.thisId},#{item.llq1},#{item.llq2},#{item.llq3},#{item.llq4},#{item.llq5},#{item.llq6},#{item.llq7},#{item.llq8},#{item.llq9},#{item.llq10},#{item.webhook} )
+        </foreach>
+    </insert>
+
+    <update id="update">
+        UPDATE userscript u
+        <set>
+            <if test="userscript.id != null  and userscript.id != ''">
+                u.id = #{userscript.id},
+            </if>
+
+            <if test="userscript.thisId != null  and userscript.thisId != ''">
+                u.this_id = #{userscript.thisId},
+            </if>
+            <if test="userscript.llq1 != null  and userscript.llq1 != ''">
+                u.llq1 = #{userscript.llq1},
+            </if>
+            <if test="userscript.llq2 != null  and userscript.llq2 != ''">
+                u.llq2 = #{userscript.llq2},
+            </if>
+            <if test="userscript.llq3 != null  and userscript.llq3 != ''">
+                u.llq3 = #{userscript.llq3},
+            </if>
+            <if test="userscript.llq4 != null  and userscript.llq4 != ''">
+                u.llq4 = #{userscript.llq4},
+            </if>
+            <if test="userscript.llq5 != null  and userscript.llq5 != ''">
+                u.llq5 = #{userscript.llq5},
+            </if>
+            <if test="userscript.llq6 != null  and userscript.llq6 != ''">
+                u.llq6 = #{userscript.llq6},
+            </if>
+            <if test="userscript.llq7 != null  and userscript.llq7 != ''">
+                u.llq7 = #{userscript.llq7},
+            </if>
+            <if test="userscript.llq8 != null  and userscript.llq8 != ''">
+                u.llq8 = #{userscript.llq8},
+            </if>
+            <if test="userscript.llq9 != null  and userscript.llq9 != ''">
+                u.llq9 = #{userscript.llq9},
+            </if>
+            <if test="userscript.llq10 != null  and userscript.llq10 != ''">
+                u.llq10 = #{userscript.llq10},
+            </if>
+            <if test="userscript.webhook != null  and userscript.webhook != ''">
+                u.webhook = #{userscript.webhook}
+            </if>
+        </set>
+        where user_name = #{userscript.userName}
+    </update>
+
+    <update id="updateBatch">
+        <foreach collection="userscripts" item="item" index="index" separator=";">
+            UPDATE userscript u
+            <set>
+                <if test="item.id != null  and item.id != ''">
+                    u.id = #{item.id},
+                </if>
+                <if test="item.userName != null  and item.userName != ''">
+                    u.user_name = #{item.userName},
+                </if>
+                <if test="item.thisId != null  and item.thisId != ''">
+                    u.this_id = #{item.thisId},
+                </if>
+                <if test="item.llq1 != null  and item.llq1 != ''">
+                    u.llq1 = #{item.llq1},
+                </if>
+                <if test="item.llq2 != null  and item.llq2 != ''">
+                    u.llq2 = #{item.llq2},
+                </if>
+                <if test="item.llq3 != null  and item.llq3 != ''">
+                    u.llq3 = #{item.llq3},
+                </if>
+                <if test="item.llq4 != null  and item.llq4 != ''">
+                    u.llq4 = #{item.llq4},
+                </if>
+                <if test="item.llq5 != null  and item.llq5 != ''">
+                    u.llq5 = #{item.llq5},
+                </if>
+                <if test="item.llq6 != null  and item.llq6 != ''">
+                    u.llq6 = #{item.llq6},
+                </if>
+                <if test="item.llq7 != null  and item.llq7 != ''">
+                    u.llq7 = #{item.llq7},
+                </if>
+                <if test="item.llq8 != null  and item.llq8 != ''">
+                    u.llq8 = #{item.llq8},
+                </if>
+                <if test="item.llq9 != null  and item.llq9 != ''">
+                    u.llq9 = #{item.llq9},
+                </if>
+                <if test="item.llq10 != null  and item.llq10 != ''">
+                    u.llq10 = #{item.llq10},
+                </if>
+                <if test="item.webhook != null  and item.webhook != ''">
+                    u.webhook = #{item.webhook}
+                </if>
+            </set>
+        </foreach>
+    </update>
+
+    <insert id="mergeBatch">
+        INSERT INTO userscript u
+        ( `id`,`user_name`,`this_id`,`llq1`,`llq2`,`llq3`,`llq4`,`llq5`,`llq6`,`llq7`,`llq8`,`llq9`,`llq10`,`webhook` )
+        VALUES
+        <foreach collection="userscripts" item="item" index="index" separator=",">
+            ( #{item.id}, #{item.userName}, #{item.thisId}, #{item.llq1}, #{item.llq2}, #{item.llq3}, #{item.llq4}, #{item.llq5}, #{item.llq6}, #{item.llq7}, #{item.llq8}, #{item.llq9}, #{item.llq10}, #{item.webhook}  )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        u.id = VALUES(id),
+        u.user_name = VALUES(user_name),
+        u.this_id = VALUES(this_id),
+        u.llq1 = VALUES(llq1),
+        u.llq2 = VALUES(llq2),
+        u.llq3 = VALUES(llq3),
+        u.llq4 = VALUES(llq4),
+        u.llq5 = VALUES(llq5),
+        u.llq6 = VALUES(llq6),
+        u.llq7 = VALUES(llq7),
+        u.llq8 = VALUES(llq8),
+        u.llq9 = VALUES(llq9),
+        u.llq10 = VALUES(llq10),
+        u.webhook = VALUES(webhook)
+    </insert>
+
+    <select id="findBy" resultType="com.dy.yzh.domain.Userscript">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="u"/>
+        </include>
+        FROM
+        userscript  u
+        <where>
+            <if test="userscript.id != null and userscript.id != ''">
+                AND u.id = #{userscript.id}
+            </if>
+            <if test="userscript.userName != null and userscript.userName != ''">
+                AND u.user_name = #{userscript.userName}
+            </if>
+            <if test="userscript.thisId != null and userscript.thisId != ''">
+                AND u.this_id = #{userscript.thisId}
+            </if>
+            <if test="userscript.llq1 != null and userscript.llq1 != ''">
+                AND u.llq1 = #{userscript.llq1}
+            </if>
+            <if test="userscript.llq2 != null and userscript.llq2 != ''">
+                AND u.llq2 = #{userscript.llq2}
+            </if>
+            <if test="userscript.llq3 != null and userscript.llq3 != ''">
+                AND u.llq3 = #{userscript.llq3}
+            </if>
+            <if test="userscript.llq4 != null and userscript.llq4 != ''">
+                AND u.llq4 = #{userscript.llq4}
+            </if>
+            <if test="userscript.llq5 != null and userscript.llq5 != ''">
+                AND u.llq5 = #{userscript.llq5}
+            </if>
+            <if test="userscript.llq6 != null and userscript.llq6 != ''">
+                AND u.llq6 = #{userscript.llq6}
+            </if>
+            <if test="userscript.llq7 != null and userscript.llq7 != ''">
+                AND u.llq7 = #{userscript.llq7}
+            </if>
+            <if test="userscript.llq8 != null and userscript.llq8 != ''">
+                AND u.llq8 = #{userscript.llq8}
+            </if>
+            <if test="userscript.llq9 != null and userscript.llq9 != ''">
+                AND u.llq9 = #{userscript.llq9}
+            </if>
+            <if test="userscript.llq10 != null and userscript.llq10 != ''">
+                AND u.llq10 = #{userscript.llq10}
+            </if>
+            <if test="userscript.webhook != null and userscript.webhook != ''">
+                AND u.webhook = #{userscript.webhook}
+            </if>
+        </where>
+    </select>
+</mapper>

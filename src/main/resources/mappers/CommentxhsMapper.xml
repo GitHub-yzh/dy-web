@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dy.yzh.mapper.CommentxhsMapper">
+
+    <sql id="baseColumnSql">
+        <bind name="talias" value="'c'"/>
+        ${talias}.`uid`  ,
+        ${talias}.`user_id`  ,
+        ${talias}.`aweme_id`  ,
+        ${talias}.`author_id`  ,
+        ${talias}.`text`  ,
+        ${talias}.`nickname`  ,
+        ${talias}.`create_time`  ,
+        ${talias}.`status`  ,
+        ${talias}.`sec_id`  ,
+        ${talias}.`shareid`
+    </sql>
+
+    <resultMap id="baseResultMap" type="com.dy.yzh.domain.Commentxhs">
+        <result column="uid" property="uid"/>
+        <result column="user_id" property="userId"/>
+        <result column="aweme_id" property="awemeId"/>
+        <result column="author_id" property="authorId"/>
+        <result column="text" property="text"/>
+        <result column="nickname" property="nickname"/>
+        <result column="create_time" property="createTime"/>
+        <result column="status" property="status"/>
+        <result column="sec_id" property="secId"/>
+        <result column="shareid" property="shareid"/>
+    </resultMap>
+
+
+    <insert id="insert">
+        INSERT INTO commentxhs
+        ( `uid`,`user_id`,`aweme_id`,`author_id`,`text`,`nickname`,`create_time`,`status`,`sec_id`,`shareid` )
+        VALUES
+            ( #{commentxhs.uid}, #{commentxhs.userId}, #{commentxhs.awemeId}, #{commentxhs.authorId}, #{commentxhs.text}, #{commentxhs.nickname}, #{commentxhs.createTime}, #{commentxhs.status}, #{commentxhs.secId}, #{commentxhs.shareid}  )
+    </insert>
+
+    <insert id="insertSelective">
+        INSERT INTO commentxhs
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="commentxhs.uid != null  and commentxhs.uid != ''">
+                `uid`,
+            </if>
+            <if test="commentxhs.userId != null  and commentxhs.userId != ''">
+                `user_id`,
+            </if>
+            <if test="commentxhs.awemeId != null  and commentxhs.awemeId != ''">
+                `aweme_id`,
+            </if>
+            <if test="commentxhs.authorId != null  and commentxhs.authorId != ''">
+                `author_id`,
+            </if>
+            <if test="commentxhs.text != null  and commentxhs.text != ''">
+                `text`,
+            </if>
+            <if test="commentxhs.nickname != null  and commentxhs.nickname != ''">
+                `nickname`,
+            </if>
+            <if test="commentxhs.createTime != null  and commentxhs.createTime != ''">
+                `create_time`,
+            </if>
+            <if test="commentxhs.status != null  and commentxhs.status != ''">
+                `status`,
+            </if>
+            <if test="commentxhs.secId != null  and commentxhs.secId != ''">
+                `sec_id`,
+            </if>
+            <if test="commentxhs.shareid != null  and commentxhs.shareid != ''">
+                `shareid`
+            </if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="commentxhs.uid != null  and commentxhs.uid != ''">
+                #{commentxhs.uid},
+            </if>
+            <if test="commentxhs.userId != null  and commentxhs.userId != ''">
+                #{commentxhs.userId},
+            </if>
+            <if test="commentxhs.awemeId != null  and commentxhs.awemeId != ''">
+                #{commentxhs.awemeId},
+            </if>
+            <if test="commentxhs.authorId != null  and commentxhs.authorId != ''">
+                #{commentxhs.authorId},
+            </if>
+            <if test="commentxhs.text != null  and commentxhs.text != ''">
+                #{commentxhs.text},
+            </if>
+            <if test="commentxhs.nickname != null  and commentxhs.nickname != ''">
+                #{commentxhs.nickname},
+            </if>
+            <if test="commentxhs.createTime != null  and commentxhs.createTime != ''">
+                #{commentxhs.createTime},
+            </if>
+            <if test="commentxhs.status != null  and commentxhs.status != ''">
+                #{commentxhs.status},
+            </if>
+            <if test="commentxhs.secId != null  and commentxhs.secId != ''">
+                #{commentxhs.secId},
+            </if>
+            <if test="commentxhs.shareid != null  and commentxhs.shareid != ''">
+                #{commentxhs.shareid}
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="insertBatch">
+        INSERT INTO commentxhs
+        ( `uid`,`user_id`,`aweme_id`,`author_id`,`text`,`nickname`,`create_time`,`status`,`sec_id`,`shareid` )
+        VALUES
+        <foreach collection="commentxhss" item="item" index="index" separator=",">
+            ( #{item.uid},#{item.userId},#{item.awemeId},#{item.authorId},#{item.text},#{item.nickname},#{item.createTime},#{item.status},#{item.secId},#{item.shareid} )
+        </foreach>
+    </insert>
+
+    <update id="update">
+        UPDATE commentxhs c
+        <set>
+            <if test="commentxhs.uid != null  and commentxhs.uid != ''">
+                c.uid = #{commentxhs.uid},
+            </if>
+            <if test="commentxhs.userId != null  and commentxhs.userId != ''">
+                c.user_id = #{commentxhs.userId},
+            </if>
+            <if test="commentxhs.awemeId != null  and commentxhs.awemeId != ''">
+                c.aweme_id = #{commentxhs.awemeId},
+            </if>
+            <if test="commentxhs.authorId != null  and commentxhs.authorId != ''">
+                c.author_id = #{commentxhs.authorId},
+            </if>
+            <if test="commentxhs.text != null  and commentxhs.text != ''">
+                c.text = #{commentxhs.text},
+            </if>
+            <if test="commentxhs.nickname != null  and commentxhs.nickname != ''">
+                c.nickname = #{commentxhs.nickname},
+            </if>
+            <if test="commentxhs.createTime != null  and commentxhs.createTime != ''">
+                c.create_time = #{commentxhs.createTime},
+            </if>
+            <if test="commentxhs.status != null  and commentxhs.status != ''">
+                c.status = #{commentxhs.status},
+            </if>
+            <if test="commentxhs.secId != null  and commentxhs.secId != ''">
+                c.sec_id = #{commentxhs.secId},
+            </if>
+            <if test="commentxhs.shareid != null  and commentxhs.shareid != ''">
+                c.shareid = #{commentxhs.shareid}
+            </if>
+        </set>
+    </update>
+
+    <update id="updateBatch">
+        <foreach collection="commentxhss" item="item" index="index" separator=";">
+            UPDATE commentxhs c
+            <set>
+                <if test="item.uid != null  and item.uid != ''">
+                    c.uid = #{item.uid},
+                </if>
+                <if test="item.userId != null  and item.userId != ''">
+                    c.user_id = #{item.userId},
+                </if>
+                <if test="item.awemeId != null  and item.awemeId != ''">
+                    c.aweme_id = #{item.awemeId},
+                </if>
+                <if test="item.authorId != null  and item.authorId != ''">
+                    c.author_id = #{item.authorId},
+                </if>
+                <if test="item.text != null  and item.text != ''">
+                    c.text = #{item.text},
+                </if>
+                <if test="item.nickname != null  and item.nickname != ''">
+                    c.nickname = #{item.nickname},
+                </if>
+                <if test="item.createTime != null  and item.createTime != ''">
+                    c.create_time = #{item.createTime},
+                </if>
+                <if test="item.status != null  and item.status != ''">
+                    c.status = #{item.status},
+                </if>
+                <if test="item.secId != null  and item.secId != ''">
+                    c.sec_id = #{item.secId},
+                </if>
+                <if test="item.shareid != null  and item.shareid != ''">
+                    c.shareid = #{item.shareid}
+                </if>
+            </set>
+        </foreach>
+    </update>
+
+    <insert id="mergeBatch">
+        INSERT INTO commentxhs c
+        ( `uid`,`user_id`,`aweme_id`,`author_id`,`text`,`nickname`,`create_time`,`status`,`sec_id`,`shareid` )
+        VALUES
+        <foreach collection="commentxhss" item="item" index="index" separator=",">
+            ( #{item.uid}, #{item.userId}, #{item.awemeId}, #{item.authorId}, #{item.text}, #{item.nickname}, #{item.createTime}, #{item.status}, #{item.secId}, #{item.shareid}  )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        c.uid = VALUES(uid),
+        c.user_id = VALUES(user_id),
+        c.aweme_id = VALUES(aweme_id),
+        c.author_id = VALUES(author_id),
+        c.text = VALUES(text),
+        c.nickname = VALUES(nickname),
+        c.create_time = VALUES(create_time),
+        c.status = VALUES(status),
+        c.sec_id = VALUES(sec_id),
+        c.shareid = VALUES(shareid)
+    </insert>
+
+    <select id="findBy" resultType="com.dy.yzh.domain.Commentxhs">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="c"/>
+        </include>
+        FROM
+        commentxhs  c
+        <where>
+            <if test="commentxhs.uid != null and commentxhs.uid != ''">
+                AND c.uid = #{commentxhs.uid}
+            </if>
+            <if test="commentxhs.userId != null and commentxhs.userId != ''">
+                AND c.user_id = #{commentxhs.userId}
+            </if>
+            <if test="commentxhs.awemeId != null and commentxhs.awemeId != ''">
+                AND c.aweme_id = #{commentxhs.awemeId}
+            </if>
+            <if test="commentxhs.authorId != null and commentxhs.authorId != ''">
+                AND c.author_id = #{commentxhs.authorId}
+            </if>
+            <if test="commentxhs.text != null and commentxhs.text != ''">
+                AND c.text = #{commentxhs.text}
+            </if>
+            <if test="commentxhs.nickname != null and commentxhs.nickname != ''">
+                AND c.nickname = #{commentxhs.nickname}
+            </if>
+            <if test="commentxhs.createTime != null and commentxhs.createTime != ''">
+                AND c.create_time = #{commentxhs.createTime}
+            </if>
+            <if test="commentxhs.status != null and commentxhs.status != ''">
+                AND c.status = #{commentxhs.status}
+            </if>
+            <if test="commentxhs.secId != null and commentxhs.secId != ''">
+                AND c.sec_id = #{commentxhs.secId}
+            </if>
+            <if test="commentxhs.texts != null and commentxhs.texts.size() > 0">
+                AND
+                <foreach item="item" index="index" collection="commentxhs.texts" open="(" separator="OR" close=")">
+                    c.text LIKE CONCAT('%', #{item}, '%')
+                </foreach>
+            </if>
+            <if test="commentxhs.delText != null and commentxhs.delText.size() > 0">
+                AND
+                <foreach item="item" index="index" collection="commentxhs.delText" open="(" separator="AND" close=")">
+                    c.text NOT LIKE CONCAT('%', #{item}, '%')
+                </foreach>
+            </if>
+            <if test="commentxhs.delName != null and commentxhs.delName.size() > 0">
+                AND
+                <foreach item="item" index="index" collection="commentxhs.delName" open="(" separator="AND" close=")">
+                    c.nickname NOT LIKE CONCAT('%', #{item}, '%')
+                </foreach>
+            </if>
+            <if test="commentxhs.sole != null and commentxhs.sole != ''">
+                AND c.uid
+                NOT IN
+                (SELECT c.uid
+                FROM comment c
+                where create_time > DATE_FORMAT(NOW(),'%Y-%m-%d 00:00:00')
+                GROUP BY c.uid
+                HAVING COUNT(*) > 1)
+            </if>
+        </where>
+        ORDER BY c.create_time DESC LIMIT 50
+    </select>
+</mapper>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dy.yzh.mapper.AwemeMapper">
+
+    <sql id="baseColumnSql">
+        <bind name="talias" value="'a'"/>
+        ${talias}.`id`  ,
+        ${talias}.`aweme_id`  ,
+        ${talias}.`user_id`  ,
+        ${talias}.`aweme_url`  ,
+        ${talias}.`aweme_type`  ,
+        ${talias}.`aweme_name`  ,
+        ${talias}.`aweme_title` ,
+        ${talias}.`aweme_status`,
+        ${talias}.`author_id`,
+        ${talias}.`add_time`
+    </sql>
+
+    <resultMap id="baseResultMap" type="com.dy.yzh.domain.Aweme">
+        <result column="id" property="id"/>
+        <result column="aweme_id" property="awemeId"/>
+        <result column="user_id" property="userId"/>
+        <result column="aweme_url" property="awemeUrl"/>
+        <result column="aweme_type" property="awemeType"/>
+        <result column="aweme_name" property="awemeName"/>
+        <result column="aweme_title" property="awemeTitle"/>
+        <result column="aweme_status" property="awemeStatus"/>
+        <result column="author_id" property="awemeId"/>
+        <result column="add_time" property="addTime"/>
+    </resultMap>
+
+    <insert id="addAweme" parameterType="com.dy.yzh.domain.Aweme">
+        INSERT INTO aweme
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                `id`,
+            <if test="awemeId != null  and awemeId != ''">
+                `aweme_id`,
+            </if>
+            <if test="userId != null  and userId != ''">
+                `user_id`,
+            </if>
+            <if test="awemeUrl != null  and awemeUrl != ''">
+                `aweme_url`,
+            </if>
+            <if test="awemeType != null  and awemeType != ''">
+                `aweme_type`,
+            </if>
+            <if test="awemeName != null  and awemeName != ''">
+                `aweme_name`,
+            </if>
+            <if test="awemeTitle != null  and awemeTitle != ''">
+                `aweme_title`,
+            </if>
+            <if test="authorId != null  and authorId != ''">
+                `author_id`,
+            </if>
+                `aweme_status`,
+                `add_time`
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+                #{id},
+            <if test="awemeId != null  and awemeId != ''">
+                #{awemeId},
+            </if>
+            <if test="userId != null  and userId != ''">
+                #{userId},
+            </if>
+            <if test="awemeUrl != null  and awemeUrl != ''">
+                #{awemeUrl},
+            </if>
+            <if test="awemeType != null  and awemeType != ''">
+                #{awemeType},
+            </if>
+            <if test="awemeName != null  and awemeName != ''">
+                #{awemeName},
+            </if>
+            <if test="awemeTitle != null  and awemeTitle != ''">
+                #{awemeTitle},
+            </if>
+            <if test="authorId != null  and authorId != ''">
+                #{authorId},
+            </if>
+                1,
+                now()
+        </trim>
+    </insert>
+
+    <select id="selectAll" resultType="com.dy.yzh.domain.Aweme">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        aweme  a
+        where a.aweme_name is null
+    </select>
+
+    <select id="selectAllByStatus" resultType="com.dy.yzh.domain.Aweme">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        aweme  a where a.aweme_status = 1
+    </select>
+
+    <select id="selectAllByAuthorTypeAndUser" parameterType="com.dy.yzh.domain.Aweme" resultType="com.dy.yzh.domain.Aweme">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        aweme  a where a.aweme_type = #{awemeType}
+        and a.user_id = #{userId}
+        and a.author_id = #{authorId}
+    </select>
+
+    <select id="selectByUserId" parameterType="string" resultType="com.dy.yzh.domain.Aweme">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        aweme  a
+        where a.user_id = #{userId}
+    </select>
+    <select id="selectByUserId1" parameterType="string" resultType="com.dy.yzh.domain.Aweme">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        aweme  a
+        where a.user_id = #{userId}
+    </select>
+    <select id="selectByUserId2" parameterType="string" resultType="com.dy.yzh.domain.Aweme">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        aweme  a
+        where a.user_id = #{userId}
+    </select>
+
+    <select id="selectAwemeByUserAndAwemeId" parameterType="com.dy.yzh.domain.Aweme" resultType="com.dy.yzh.domain.Aweme">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        aweme  a
+        where a.user_id = #{userId}
+        and a.aweme_id = #{awemeId}
+    </select>
+
+    <delete id="deleteAweme" parameterType="com.dy.yzh.domain.Aweme">
+        delete from aweme where aweme_id = #{awemeId} and user_id = #{userId}
+    </delete>
+
+    <delete id="allIsDeleteAweme" parameterType="com.dy.yzh.domain.Aweme">
+        delete from aweme where user_id = #{userId} and aweme_id not in (select distinct aweme_id from comment where user_id = #{userId} and create_time > #{awemeTitle})
+    </delete>
+
+    <delete id="deleteAwemeByAuthor" parameterType="com.dy.yzh.domain.Aweme">
+        delete from aweme where author_id = #{authorId} and user_id = #{userId} and aweme_type = 2
+    </delete>
+
+    <update id="updateAwemeStatus" parameterType="string">
+        update aweme set aweme_status = 0 where aweme_id = #{awemeId}
+    </update>
+
+    <update id="update" parameterType="com.dy.yzh.domain.Aweme">
+        UPDATE aweme a
+        <set>
+
+            <if test="userId != null  and userId != ''">
+                a.user_id = #{userId},
+            </if>
+            <if test="awemeUrl != null  and awemeUrl != ''">
+                a.aweme_url = #{awemeUrl},
+            </if>
+            <if test="awemeType != null  and awemeType != ''">
+                a.aweme_type = #{awemeType},
+            </if>
+            <if test="awemeName != null  and awemeName != ''">
+                a.aweme_name = #{awemeName},
+            </if>
+            <if test="awemeTitle != null  and awemeTitle != ''">
+                a.aweme_title = #{awemeTitle},
+            </if>
+
+
+            <if test="authorId != null  and authorId != ''">
+                a.author_id = #{authorId}
+            </if>
+        </set>
+        where a.id = #{id}
+    </update>
+</mapper>

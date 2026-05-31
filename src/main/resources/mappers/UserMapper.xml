@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dy.yzh.mapper.UserMapper">
+
+    <sql id="baseColumnSql">
+        <bind name="talias" value="'u'"/>
+        ${talias}.`user_id`  ,
+        ${talias}.`user_phone`  ,
+        ${talias}.`user_pwd`  ,
+        ${talias}.`user_mail`  ,
+        ${talias}.`video_sum`  ,
+        ${talias}.`user_wx`  ,
+        ${talias}.`salesman_id`,
+        ${talias}.`xhs_status`,
+        ${talias}.`author_sun`,
+        ${talias}.`author_awemesun`,
+        ${talias}.`user_root`
+    </sql>
+
+    <resultMap id="baseResultMap" type="com.dy.yzh.domain.User">
+        <result column="user_id" property="userId"/>
+        <result column="user_phone" property="userPhone"/>
+        <result column="user_pwd" property="userPwd"/>
+        <result column="user_mail" property="userMail"/>
+        <result column="video_sum" property="videoSum"/>
+        <result column="user_wx" property="userWx"/>
+        <result column="salesman_id" property="salesmanId"/>
+        <result column="xhs_status" property="xhsStatus"/>
+        <result column="author_sun" property="authorSun"/>
+        <result column="author_awemesun" property="authorAwemesun"/>
+        <result column="user_root" property="userRoot"/>
+    </resultMap>
+
+
+    <select id="findBy" resultType="com.dy.yzh.domain.User">
+    SELECT
+    <include refid="baseColumnSql">
+        <property name="talias" value="u"/>
+    </include>
+    FROM
+    user  u
+    <where>
+        <if test="user.userId != null and user.userId != ''">
+            AND u.user_id = #{user.userId}
+        </if>
+        <if test="user.userPhone != null and user.userPhone != ''">
+            AND u.user_phone = #{user.userPhone}
+        </if>
+        <if test="user.userPwd != null and user.userPwd != ''">
+            AND u.user_pwd = #{user.userPwd}
+        </if>
+        <if test="user.userMail != null and user.userMail != ''">
+            AND u.user_mail = #{user.userMail}
+        </if>
+        <if test="user.videoSum != null and user.videoSum != ''">
+            AND u.video_sum = #{user.videoSum}
+        </if>
+        <if test="user.userWx != null and user.userWx != ''">
+            AND u.user_wx = #{user.userWx}
+        </if>
+        <if test="user.salesmanId != null and user.salesmanId != ''">
+            AND u.salesman_id = #{user.salesmanId}
+        </if>
+        <if test="user.authorSun != null and user.authorSun != ''">
+            AND u.author_sun = #{user.authorSun}
+        </if>
+        <if test="user.authorAwemesun != null and user.authorAwemesun != ''">
+            AND u.author_awemesun = #{user.authorAwemesunn}
+        </if>
+        <if test="user.userRoot != null and user.userRoot != ''">
+            AND u.user_root = #{user.userRoot}
+        </if>
+    </where>
+    </select>
+
+    <select id="login" resultType="com.dy.yzh.domain.User">
+    SELECT
+    <include refid="baseColumnSql">
+        <property name="talias" value="u"/>
+    </include>
+    FROM
+    user  u
+    where
+            u.user_phone = #{userPhone}
+            AND u.user_pwd = #{userPwd}
+    </select>
+
+    <select id="selectUserByuserPhone" parameterType="string" resultType="com.dy.yzh.domain.User">
+    SELECT
+    <include refid="baseColumnSql">
+        <property name="talias" value="u"/>
+    </include>
+    FROM
+    user  u
+    where
+
+        u.user_phone = #{userPhone}
+    </select>
+
+    <select id="selectUserAll" resultType="com.dy.yzh.domain.User">
+    SELECT
+    <include refid="baseColumnSql">
+        <property name="talias" value="u"/>
+    </include>
+    FROM
+    user  u
+    </select>
+
+    <select id="selectUserRoot" parameterType="string" resultType="com.dy.yzh.domain.User">
+    SELECT
+    <include refid="baseColumnSql">
+        <property name="talias" value="u"/>
+    </include>
+    FROM
+    user  u
+    WHERE u.user_root = #{userRoot}
+    </select>
+
+    <select id="selectCreateUser" parameterType="string" resultType="com.dy.yzh.domain.User">
+    SELECT
+    <include refid="baseColumnSql">
+        <property name="talias" value="u"/>
+    </include>
+    FROM
+    user  u
+    WHERE u.author_sun = #{authorSun}
+    </select>
+
+    <update id="updateUserEmail" parameterType="com.dy.yzh.domain.User">
+        update user set user_mail = #{userMail} where user_phone = #{userPhone}
+    </update>
+
+    <update id="update" parameterType="com.dy.yzh.domain.User">
+        UPDATE user u
+        <set>
+            <if test="userPhone != null  and userPhone != ''">
+                u.user_phone = #{userPhone},
+            </if>
+            <if test="userPwd != null  and userPwd != ''">
+                u.user_pwd = #{userPwd},
+            </if>
+            <if test="userMail != null  and userMail != ''">
+                u.user_mail = #{userMail},
+            </if>
+            <if test="videoSum != null  and videoSum != ''">
+                u.video_sum = #{videoSum},
+            </if>
+            <if test="userWx != null  and userWx != ''">
+                u.user_wx = #{userWx},
+            </if>
+            <if test="salesmanId != null  and salesmanId != ''">
+                u.salesman_id = #{salesmanId},
+            </if>
+            <if test="xhsStatus != null  and xhsStatus != ''">
+                u.xhs_status = #{xhsStatus},
+            </if>
+            <if test="authorSun != null  and authorSun != ''">
+                u.author_sun = #{authorSun},
+            </if>
+            <if test="authorAwemesun != null  and authorAwemesun != ''">
+                u.author_awemesun = #{authorAwemesun},
+            </if>
+            <if test="userRoot != null  and userRoot != ''">
+                u.user_root = #{userRoot}
+            </if>
+        </set>
+        where user_id = #{userId}
+    </update>
+
+    <insert id="addUser" parameterType="com.dy.yzh.domain.User">
+        INSERT INTO user
+        ( `user_phone`,`user_pwd`,`video_sum`,`user_wx`,`salesman_id`,`xhs_status`,`author_sun`,`author_awemesun`,`user_root`,`create_time` )
+        VALUES
+                (  #{userPhone}, #{userPwd}, #{videoSum}, #{userWx}, #{salesmanId}, #{xhsStatus}, #{authorSun}, #{authorAwemesun}, #{userRoot} ,now() )
+    </insert>
+</mapper>

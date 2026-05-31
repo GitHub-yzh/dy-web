@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dy.yzh.mapper.UsercookieMapper">
+
+    <sql id="baseColumnSql">
+        <bind name="talias" value="'u'"/>
+        ${talias}.`id`  ,
+        ${talias}.`user_id`  ,
+        ${talias}.`cookie`  ,
+        ${talias}.`type`  ,
+        ${talias}.`status`
+    </sql>
+
+    <resultMap id="baseResultMap" type="com.dy.yzh.domain.Usercookie">
+        <result column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="cookie" property="cookie"/>
+        <result column="type" property="type"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+
+    <insert id="insert">
+        INSERT INTO usercookie
+            ( `id`,`user_id`,`cookie`,`type`,`status` )
+        VALUES
+            ( #{usercookie.id}, #{usercookie.userId}, #{usercookie.cookie}, #{usercookie.type}, #{usercookie.status}  )
+    </insert>
+
+    <insert id="insertSelective">
+        INSERT INTO usercookie
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="usercookie.id != null  and usercookie.id != ''">
+                `id`,
+            </if>
+            <if test="usercookie.userId != null  and usercookie.userId != ''">
+                `user_id`,
+            </if>
+            <if test="usercookie.cookie != null  and usercookie.cookie != ''">
+                `cookie`,
+            </if>
+            <if test="usercookie.type != null  and usercookie.type != ''">
+                `type`,
+            </if>
+            <if test="usercookie.status != null  and usercookie.status != ''">
+                `status`
+            </if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="usercookie.id != null  and usercookie.id != ''">
+                #{usercookie.id},
+            </if>
+            <if test="usercookie.userId != null  and usercookie.userId != ''">
+                #{usercookie.userId},
+            </if>
+            <if test="usercookie.cookie != null  and usercookie.cookie != ''">
+                #{usercookie.cookie},
+            </if>
+            <if test="usercookie.type != null  and usercookie.type != ''">
+                #{usercookie.type},
+            </if>
+            <if test="usercookie.status != null  and usercookie.status != ''">
+                #{usercookie.status}
+            </if>
+        </trim>
+    </insert>
+
+    <insert id="insertBatch">
+        INSERT INTO usercookie
+        ( `id`,`user_id`,`cookie`,`type`,`status` )
+        VALUES
+        <foreach collection="usercookies" item="item" index="index" separator=",">
+            ( #{item.id},#{item.userId},#{item.cookie},#{item.type},#{item.status} )
+        </foreach>
+    </insert>
+
+    <update id="update">
+        UPDATE usercookie u
+        <set>
+            <if test="usercookie.id != null  and usercookie.id != ''">
+                u.id = #{usercookie.id},
+            </if>
+            <if test="usercookie.userId != null  and usercookie.userId != ''">
+                u.user_id = #{usercookie.userId},
+            </if>
+            <if test="usercookie.cookie != null  and usercookie.cookie != ''">
+                u.cookie = #{usercookie.cookie},
+            </if>
+            <if test="usercookie.type != null  and usercookie.type != ''">
+                u.type = #{usercookie.type},
+            </if>
+            <if test="usercookie.status != null  and usercookie.status != ''">
+                u.status = #{usercookie.status}
+            </if>
+        </set>
+    </update>
+
+    <update id="updateBatch">
+        <foreach collection="usercookies" item="item" index="index" separator=";">
+            UPDATE usercookie u
+            <set>
+                <if test="item.id != null  and item.id != ''">
+                    u.id = #{item.id},
+                </if>
+                <if test="item.userId != null  and item.userId != ''">
+                    u.user_id = #{item.userId},
+                </if>
+                <if test="item.cookie != null  and item.cookie != ''">
+                    u.cookie = #{item.cookie},
+                </if>
+                <if test="item.type != null  and item.type != ''">
+                    u.type = #{item.type},
+                </if>
+                <if test="item.status != null  and item.status != ''">
+                    u.status = #{item.status}
+                </if>
+            </set>
+        </foreach>
+    </update>
+
+    <insert id="mergeBatch">
+        INSERT INTO usercookie u
+        ( `id`,`user_id`,`cookie`,`type`,`status` )
+        VALUES
+        <foreach collection="usercookies" item="item" index="index" separator=",">
+            ( #{item.id}, #{item.userId}, #{item.cookie}, #{item.type}, #{item.status}  )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        u.id = VALUES(id),
+        u.user_id = VALUES(user_id),
+        u.cookie = VALUES(cookie),
+        u.type = VALUES(type),
+        u.status = VALUES(status)
+    </insert>
+
+    <select id="findBy" resultType="com.dy.yzh.domain.Usercookie">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="u"/>
+        </include>
+        FROM
+        usercookie  u
+        <where>
+            <if test="usercookie.id != null and usercookie.id != ''">
+                AND u.id = #{usercookie.id}
+            </if>
+            <if test="usercookie.userId != null and usercookie.userId != ''">
+                AND u.user_id = #{usercookie.userId}
+            </if>
+            <if test="usercookie.cookie != null and usercookie.cookie != ''">
+                AND u.cookie = #{usercookie.cookie}
+            </if>
+            <if test="usercookie.type != null and usercookie.type != ''">
+                AND u.type = #{usercookie.type}
+            </if>
+            <if test="usercookie.status != null and usercookie.status != ''">
+                AND u.status = #{usercookie.status}
+            </if>
+        </where>
+        ORDER BY u.id ASC;
+    </select>
+</mapper>

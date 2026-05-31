@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dy.yzh.mapper.AuthorMapper">
+
+    <sql id="baseColumnSql">
+        <bind name="talias" value="'a'"/>
+        ${talias}.`id`  ,
+        ${talias}.`nickname`  ,
+        ${talias}.`uid`  ,
+        ${talias}.`heads`  ,
+        ${talias}.`following_count`  ,
+        ${talias}.`follower_count`  ,
+        ${talias}.`aweme_count`  ,
+        ${talias}.`total_favorited`,
+        ${talias}.`user_id`,
+        ${talias}.`sec_id`
+    </sql>
+
+    <resultMap id="baseResultMap" type="com.dy.yzh.domain.Author">
+        <result column="id" property="id"/>
+        <result column="nickname" property="nickname"/>
+        <result column="uid" property="uid"/>
+        <result column="heads" property="heads"/>
+        <result column="following_count" property="followingCount"/>
+        <result column="follower_count" property="followerCount"/>
+        <result column="aweme_count" property="awemeCount"/>
+        <result column="total_favorited" property="totalFavorited"/>
+        <result column="user_id" property="userId"/>
+        <result column="sec_id" property="secId"/>
+    </resultMap>
+
+
+    <insert id="insert">
+        INSERT INTO author
+        ( `id`,`nickname`,`uid`,`heads`,`following_count`,`follower_count`,`aweme_count`,`total_favorited`,`user_id`,`sec_id` )
+        VALUES
+            ( #{author.id}, #{author.nickname}, #{author.uid}, #{author.heads}, #{author.followingCount}, #{author.followerCount}, #{author.awemeCount}, #{author.totalFavorited}, #{author.userId}, #{author.secId}  )
+    </insert>
+
+    <insert id="insertSelective">
+        INSERT INTO author
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="author.id != null  and author.id != ''">
+                `id`,
+            </if>
+            <if test="author.nickname != null  and author.nickname != ''">
+                `nickname`,
+            </if>
+            <if test="author.uid != null  and author.uid != ''">
+                `uid`,
+            </if>
+            <if test="author.heads != null  and author.heads != ''">
+                `heads`,
+            </if>
+            <if test="author.followingCount != null  and author.followingCount != ''">
+                `following_count`,
+            </if>
+            <if test="author.followerCount != null  and author.followerCount != ''">
+                `follower_count`,
+            </if>
+            <if test="author.awemeCount != null  and author.awemeCount != ''">
+                `aweme_count`,
+            </if>
+            <if test="author.totalFavorited != null  and author.totalFavorited != ''">
+                `total_favorited`,
+            </if>
+            <if test="author.userId != null  and author.userId != ''">
+                `user_id`,
+            </if>
+            <if test="author.secId != null  and author.secId != ''">
+                `sec_id`
+            </if>
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            <if test="author.id != null  and author.id != ''">
+                #{author.id},
+            </if>
+            <if test="author.nickname != null  and author.nickname != ''">
+                #{author.nickname},
+            </if>
+            <if test="author.uid != null  and author.uid != ''">
+                #{author.uid},
+            </if>
+            <if test="author.heads != null  and author.heads != ''">
+                #{author.heads},
+            </if>
+            <if test="author.followingCount != null  and author.followingCount != ''">
+                #{author.followingCount},
+            </if>
+            <if test="author.followerCount != null  and author.followerCount != ''">
+                #{author.followerCount},
+            </if>
+            <if test="author.awemeCount != null  and author.awemeCount != ''">
+                #{author.awemeCount},
+            </if>
+            <if test="author.totalFavorited != null  and author.totalFavorited != ''">
+                #{author.totalFavorited},
+            </if>
+            <if test="author.userId != null  and author.userId != ''">
+                #{author.user_id},
+            </if>
+            <if test="author.secId != null  and author.secId != ''">
+                #{author.sec_id}
+            </if>
+        </trim>
+    </insert>
+
+
+
+    <update id="update">
+        UPDATE author a
+        <set>
+            <if test="author.id != null  and author.id != ''">
+                a.id = #{author.id},
+            </if>
+            <if test="author.nickname != null  and author.nickname != ''">
+                a.nickname = #{author.nickname},
+            </if>
+            <if test="author.uid != null  and author.uid != ''">
+                a.uid = #{author.uid},
+            </if>
+            <if test="author.heads != null  and author.heads != ''">
+                a.heads = #{author.heads},
+            </if>
+            <if test="author.followingCount != null  and author.followingCount != ''">
+                a.following_count = #{author.followingCount},
+            </if>
+            <if test="author.followerCount != null  and author.followerCount != ''">
+                a.follower_count = #{author.followerCount},
+            </if>
+            <if test="author.awemeCount != null  and author.awemeCount != ''">
+                a.aweme_count = #{author.awemeCount},
+            </if>
+            <if test="author.totalFavorited != null  and author.totalFavorited != ''">
+                a.total_favorited = #{author.totalFavorited},
+            </if>
+            <if test="author.userId != null  and author.userId != ''">
+                a.user_id = #{author.userId},
+            </if>
+            <if test="author.secId != null  and author.secId != ''">
+                a.sec_id = #{author.secId}
+            </if>
+        </set>
+    </update>
+    <update id="delete">
+        DELETE  FROM author
+        WHERE  user_id = #{author.userId} and  uid = #{author.uid}
+    </update>
+
+    <select id="findBy" resultType="com.dy.yzh.domain.Author">
+        SELECT
+        <include refid="baseColumnSql">
+            <property name="talias" value="a"/>
+        </include>
+        FROM
+        author  a
+        <where>
+            <if test="author.id != null and author.id != ''">
+                AND a.id = #{author.id}
+            </if>
+            <if test="author.nickname != null and author.nickname != ''">
+                AND a.nickname = #{author.nickname}
+            </if>
+            <if test="author.uid != null and author.uid != ''">
+                AND a.uid = #{author.uid}
+            </if>
+            <if test="author.heads != null and author.heads != ''">
+                AND a.heads = #{author.heads}
+            </if>
+            <if test="author.followingCount != null and author.followingCount != ''">
+                AND a.following_count = #{author.followingCount}
+            </if>
+            <if test="author.followerCount != null and author.followerCount != ''">
+                AND a.follower_count = #{author.followerCount}
+            </if>
+            <if test="author.awemeCount != null and author.awemeCount != ''">
+                AND a.aweme_count = #{author.awemeCount}
+            </if>
+            <if test="author.totalFavorited != null and author.totalFavorited != ''">
+                AND a.total_favorited = #{author.totalFavorited}
+            </if>
+            <if test="author.userId != null and author.userId != ''">
+                AND a.user_id = #{author.userId}
+            </if>
+            <if test="author.secId != null and author.secId != ''">
+                AND a.sec_id = #{author.secId}
+            </if>
+        </where>
+    </select>
+</mapper>
